@@ -1,0 +1,162 @@
+import "./App.css";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import DoctorProfile from "./pages/DoctorProfile";
+
+function App() {
+  return (
+    <div className="App">
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<DoctorProfile />} />
+        </Routes>
+      </BrowserRouter>
+    </div>
+  );
+}
+
+export default App;
+import React, { useEffect } from 'react';
+import { Phone, Mail, Award, Stethoscope, Sparkles, FlaskConical, Zap, Microscope } from 'lucide-react';
+import './DoctorProfile.css';
+
+const DoctorProfile = () => {
+  useEffect(() => {
+    document.documentElement.style.scrollBehavior = 'smooth';
+  }, []);
+
+  const handleWhatsAppClick = () => {
+    window.open('https://wa.me/917753016400', '_blank');
+  };
+
+  const handleEmailClick = () => {
+    window.location.href = 'mailto:drurjaswetasskinclinic@gmail.com';
+  };
+
+  const services = [
+    { icon: <Stethoscope />, title: 'Diagnosing & Treatment', description: 'Expert diagnosis and treatment of all skin conditions' },
+    { icon: <Microscope />, title: 'Surgical Procedures', description: 'Biopsies, excisions, and minor surgical procedures' },
+    { icon: <Zap />, title: 'Laser Therapy', description: 'Advanced laser treatments for various skin concerns' },
+    { icon: <FlaskConical />, title: 'Phototherapy', description: 'Light-based therapy for skin conditions' },
+    { icon: <Microscope />, title: 'Dermatoscopy', description: 'Advanced skin examination and analysis' },
+    { icon: <FlaskConical />, title: 'Patch Testing', description: 'Comprehensive allergy testing for skin reactions' },
+    { icon: <Sparkles />, title: 'Cosmetic Procedures', description: 'Botox, fillers, and chemical peels' }
+  ];
+
+  return (
+    <div className="doctor-profile">
+
+      {/* Hero Section */}
+      <section className="hero-section">
+        <div className="container">
+          <div className="hero-content">
+            <div className="hero-text">
+              <h1 className="doctor-name">Dr. Urjasweta Singh</h1>
+              <p className="doctor-title">Dermatologist</p>
+              <p className="doctor-subtitle">Expert in Medical & Cosmetic Dermatology</p>
+              <div className="cta-buttons">
+                <button className="btn-primary" onClick={handleWhatsAppClick}>
+                  <Phone size={18} />
+                  Book Appointment
+                </button>
+                <button className="btn-secondary" onClick={handleEmailClick}>
+                  <Mail size={18} />
+                  Email Consultation
+                </button>
+              </div>
+            </div>
+            <div className="hero-image">
+              <div className="image-wrapper">
+                <img 
+                  src="https://customer-assets.emergentagent.com/job_skincare-expert-9/artifacts/6nql181o_Urja.jpg" 
+                  alt="Dr. Urjasweta Singh" 
+                  className="doctor-photo"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section className="about-section section-padding">
+        <div className="container">
+          <h2 className="section-title">About Dr. Singh</h2>
+          <div className="about-content">
+            <p className="about-text">
+              Dr. Urjasweta Singh is an experienced Dermatologist with 3 years of total work experience and comprehensive knowledge in diagnosing and treating a wide range of skin conditions, including acne, eczema, psoriasis, and skin cancers.
+            </p>
+            <p className="about-text">
+              She is skilled in performing dermatologic procedures such as biopsies, excisions, cryotherapy, and laser treatments. She has a strong background in patient care, allergy testing, and cosmetic dermatology.
+            </p>
+            <p className="about-text">
+              Known for excellent communication and interpersonal skills, she ensures empathetic, patient-centered, and effective consultations.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Education Section */}
+      <section className="education-section section-padding">
+        <div className="container">
+          <h2 className="section-title">Education & Qualifications</h2>
+          <div className="education-grid">
+            <div className="education-card">
+              <Award className="education-icon" size={32} />
+              <h3 className="education-degree">Gold Medalist, MBBS</h3>
+              <p className="education-institution">KGMU, Lucknow</p>
+            </div>
+            <div className="education-card">
+              <Award className="education-icon" size={32} />
+              <h3 className="education-degree">MD (DVL)</h3>
+              <p className="education-institution">BRD Medical College, Gorakhpur</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section className="services-section section-padding">
+        <div className="container">
+          <h2 className="section-title">Facilities & Services</h2>
+          <div className="services-grid">
+            {services.map((service, index) => (
+              <div key={index} className="service-card">
+                <div className="service-icon">{service.icon}</div>
+                <h3 className="service-title">{service.title}</h3>
+                <p className="service-description">{service.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section className="contact-section section-padding">
+        <div className="container">
+          <div className="contact-card">
+            <h2 className="contact-title">Ready to Schedule Your Consultation?</h2>
+            <p className="contact-subtitle">Get expert dermatological care tailored to your needs</p>
+            <div className="contact-buttons">
+              <button className="btn-primary-large" onClick={handleWhatsAppClick}>
+                <Phone size={20} />
+                WhatsApp: +91 77530 16400
+              </button>
+              <button className="btn-outline-large" onClick={handleEmailClick}>
+                <Mail size={20} />
+                drurjaswetasskinclinic@gmail.com
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer className="footer">
+        <div className="container">
+          <p className="footer-text">© 2024 Dr. Urjasweta Singh. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default DoctorProfile;
